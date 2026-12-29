@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Registration</title>
+
+</head>
+<body>
+<h1>Mobile Hub Customer Registration</h1>
+<form method="post" action="" enctype="multipart/form-data">
+<fieldset><legend>Account</legend>
+<p><label>Full name <input name="fullname" required></label></p>
+<p><label>Email <input type="email" name="email" required></label></p>
+<p><label>Password <input type="password" name="password" minlength="8" required></label></p>
+<p><label>Date of birth <input type="date" name="dob"></label></p>
+<p>Gender <label><input type="radio" name="gender" value="male"> Male</label> <label><input type="radio" name="gender" value="female"> Female</label></p>
+</fieldset>
+<fieldset><legend>Preferences</legend>
+<p><label>Favourite colour <input type="color" name="color"></label></p>
+<p><label>Age <input type="number" name="age" min="15" max="90"></label></p>
+<p><label><input type="checkbox" name="interest" value="phones"> Phones</label> <label><input type="checkbox" name="interest" value="audio"> Audio</label></p>
+<p><label>Upload CV <input type="file" name="cv" accept=".pdf,.doc"></label></p>
+<p><label>Search <input type="search" name="q" placeholder="Search programs..."></label></p>
+<p><label>About you<br><textarea name="about" rows="4" cols="40"></textarea></label></p>
+</fieldset>
+<button>Register</button> <button type="reset">Reset</button>
+</form>
+
+</body>
+</html>

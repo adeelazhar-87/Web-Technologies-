@@ -1,0 +1,23 @@
+:root{--primary:#2563eb;--dark:#0f172a;--space:1rem;--radius:.75rem}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f8fafc}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space);padding:var(--space);background:var(--dark)}
+nav a{color:#fff;text-decoration:none;margin-right:var(--space)}
+.hero{text-align:center;padding:clamp(2rem,8vw,5rem) 1rem;background:#dbeafe}
+h1{font-size:clamp(1.8rem,5vw,3rem)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space);padding:var(--space)}
+.card{position:relative;background:#fff;padding:var(--space);border-radius:var(--radius);box-shadow:0 4px 12px #0001;transition:transform .2s}
+.card:hover,.card:focus-within{transform:translateY(-6px)}
+.card img{width:100%;height:180px;object-fit:contain}
+.badge{position:absolute;top:8px;right:8px;background:#dc2626;color:#fff;padding:2px 8px;border-radius:99px}
+button{background:var(--primary);color:#fff;border:0;border-radius:var(--radius);padding:.6rem 1rem;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+footer{text-align:center;padding:var(--space);background:var(--dark);color:#fff}
+.dash{min-height:100vh;display:grid;gap:var(--space);grid-template-columns:200px 1fr;grid-template-rows:auto auto 1fr auto;grid-template-areas:"header header" "sidebar stats" "sidebar main" "footer footer"}
+.dash>header{grid-area:header;background:var(--primary);color:#fff;padding:var(--space)}
+.dash>aside{grid-area:sidebar;background:#e2e8f0;padding:var(--space)}
+.dash>.stats{grid-area:stats}.dash>main{grid-area:main;padding:var(--space)}.dash>footer{grid-area:footer}
+@media(max-width:700px){.dash{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"header" "stats" "main" "sidebar" "footer"}}
+.info{max-width:400px;margin:3rem auto;animation:enter .5s ease-out both}
+.info::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--primary)}
+@keyframes enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

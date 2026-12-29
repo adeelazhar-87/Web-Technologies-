@@ -1,0 +1,7 @@
+body{margin:0;font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a}
+header{background:#0f172a;color:#fff;padding:1rem}header a{color:#fff;margin-right:1rem}
+main{max-width:900px;margin:auto;padding:1rem}footer{text-align:center;padding:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:1rem}
+input{padding:.5rem;margin:.25rem 0;display:block}button{padding:.5rem .9rem;margin:.25rem;cursor:pointer}
+.error{color:#dc2626}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MobileHub | Smartphones</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--accent:hsl(102,70%,45%);--navy:#102542;--blue:#1687e8}
+    body{font-family:Arial,sans-serif;background:#f4f6f9;color:#222}
+    header{background:var(--navy);color:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+    .logo{font-size:27px;font-weight:bold}.logo span{color:#42b7ff}
+    nav a{color:#fff;text-decoration:none;margin:0 10px}nav a:hover{color:#42b7ff}
+    button{cursor:pointer}
+    .cart-button,.product-card button{background:var(--blue);color:white;border:0;border-radius:6px;padding:11px 16px}
+    .hero{background:linear-gradient(120deg,#102542,#1769aa);color:#fff;padding:65px 7%;display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .hero h1{font-size:42px;margin-bottom:15px}.hero p{font-size:18px;line-height:1.6;margin-bottom:25px}
+    .hero button{background:#42b7ff;border:0;padding:13px 24px;border-radius:6px;font-weight:bold}
+    .hero-phone{font-size:130px}
+    .search-area{text-align:center;padding:30px 15px 10px}
+    .search-area input{width:90%;max-width:500px;padding:14px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+    .products-section{padding:30px 7% 60px}.section-title{text-align:center;font-size:30px;margin-bottom:25px}
+    .filter-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 22px}
+    .filter-controls input{position:absolute;opacity:0;pointer-events:none}
+    .filter-controls label{border:1px solid #c7d0db;background:#fff;border-radius:20px;padding:9px 16px;cursor:pointer}
+    .filter-controls input:checked+label{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .sort-row{text-align:center;margin:0 0 22px}
+    .sort-row button{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:10px 16px}
+    .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+    .product-card{background:#fff;border-radius:10px;padding:20px;text-align:center;box-shadow:0 3px 12px #00000010;transition:transform .2s}
+    .product-card:hover{transform:translateY(-5px)}
+    .phone-image{background:#fff;height:175px;display:flex;justify-content:center;align-items:center;border-radius:8px;overflow:hidden;margin-bottom:18px}.phone-image img{width:100%;height:100%;object-fit:contain}
+    .product-card h3{margin-bottom:10px}.rating{color:#e99b00;margin-bottom:10px}
+    .price{color:#087c42;font-size:20px;font-weight:bold;margin-bottom:15px}
+    .product-card button{width:100%;padding:11px}.product-card button:hover{background:var(--navy)}
+    .premium{display:inline-block;background:#fff0c2;color:#704d00;border-radius:4px;padding:4px 7px;font-size:12px;font-weight:bold;margin-bottom:9px}
+    .product-card.search-hidden{display:none!important}
+    /* CSS-only category filtering: each radio controls matching cards. */
+    .products-section:has(#filter-phones:checked) #product-list .product-card:not([data-category="Phones"]),
+    .products-section:has(#filter-budget:checked) #product-list .product-card:not([data-category="Budget"]),
+    .products-section:has(#filter-premium:checked) #product-list .product-card:not([data-category="Premium"]){display:none}
+    #no-results{text-align:center;margin-top:20px;display:none}
+    .cart-section{background:#fff;padding:30px 7%;margin:0 7% 50px;border-radius:10px}
+    .cart-section h2{margin-bottom:20px}#cart-items{line-height:2}.cart-total{font-size:22px;font-weight:bold;margin-top:15px}
+    .checkout{background:#087c42;color:#fff;padding:12px 20px;border:0;border-radius:5px;margin-top:15px}
+    footer{background:var(--navy);color:#fff;text-align:center;padding:25px;line-height:1.8}
+    @media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:32px}}
+    @media(max-width:550px){header{justify-content:center}nav{text-align:center;line-height:2}.hero{text-align:center;flex-direction:column;padding:40px 6%}.hero-phone{font-size:90px}.products{grid-template-columns:1fr}.cart-section{margin-left:4%;margin-right:4%}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">Mobile<span>Hub</span></div>
+  <nav><a href="#home">Home</a><a href="#products">Mobiles</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="cart-button" id="show-cart">🛒 Cart (<span id="cart-count">0</span>)</button>
+</header>
+<section class="hero" id="home">
+  <div><h1>Find Your Perfect Smartphone</h1><p>Discover the latest smartphones at great prices.<br>Quality mobiles, affordable deals and easy shopping!</p><button id="shop-now">Shop Now</button></div>
+  <div class="hero-phone" aria-hidden="true">📱</div>
+</section>
+<div class="search-area"><input type="text" id="search" placeholder="Search your favourite mobile..." aria-label="Search mobiles"></div>
+<section class="products-section" id="products">
+  <h2 class="section-title">Our Latest Mobiles</h2>
+  <div class="filter-controls" aria-label="Filter products by category">
+    <input type="radio" name="category" id="filter-all" checked><label for="filter-all">All</label>
+    <input type="radio" name="category" id="filter-phones"><label for="filter-phones">Phones</label>
+    <input type="radio" name="category" id="filter-budget"><label for="filter-budget">Budget</label>
+    <input type="radio" name="category" id="filter-premium"><label for="filter-premium">Premium</label>
+  </div>
+  <div class="sort-row"><button id="sort-price" type="button">Sort by price: Low to High</button></div>
+  <div class="products" id="product-list">
+    <div class="product-card" data-name="Samsung Galaxy S24" data-category="Premium"><div class="phone-image"><img src="https://static01.galaxus.com/productimages/4/2/9/1/5/5/9/3/5/6/4/9/2/4/5/3/8/1/8/98f04b4b-b465-40ad-b545-59fd8816c457.jpg_sea.jpeg" alt="Samsung Galaxy S24 smartphone product photo" loading="lazy"></div><h3>Samsung Galaxy S24</h3><p class="rating">★★★★★ (4.8)</p><p class="price">Rs. 249,999</p><button type="button" data-name="Samsung Galaxy S24" data-price="249999">Add to Cart</button></div>
+    <div class="product-card" data-name="iPhone 15" data-category="Premium"><div class="phone-image"><img src="https://www.dateks.lv/images/pic/2400/2400/039/2251.jpg" alt="iPhone 15 smartphone product photo" loading="lazy"></div><h3>iPhone 15</h3><p class="rating">★★★★★ (4.9)</p><p class="price">Rs. 299,999</p><button type="button" data-name="iPhone 15" data-price="299999">Add to Cart</button></div>
+    <div class="product-card" data-name="Redmi Note 13" data-category="Budget"><div class="phone-image"><img src="https://m.media-amazon.com/images/I/51S1PzTY%2BbL.jpg" alt="Redmi Note 13 smartphone product photo" loading="lazy"></div><h3>Redmi Note 13</h3><p class="rating">★★★★☆ (4.5)</p><p class="price">Rs. 59,999</p><button type="button" data-name="Redmi Note 13" data-price="59999">Add to Cart</button></div>
+    <div class="product-card" data-name="Infinix Note 40" data-category="Budget"><div class="phone-image"><img src="https://www.mobiledokan.co/wp-content/uploads/2023/11/Infinix-Note-40-Titan-Gold.webp" alt="Infinix Note 40 smartphone product photo" loading="lazy"></div><h3>Infinix Note 40</h3><p class="rating">★★★★☆ (4.4)</p><p class="price">Rs. 69,999</p><button type="button" data-name="Infinix Note 40" data-price="69999">Add to Cart</button></div>
+    <div class="product-card" data-name="Vivo V30" data-category="Phones"><div class="phone-image"><img src="https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1709883247682/cbb9dcf41026d9fa85a78cb58b9a55c0.png" alt="Vivo V30 smartphone product photo" loading="lazy"></div><h3>Vivo V30</h3><p class="rating">★★★★★ (4.6)</p><p class="price">Rs. 119,999</p><button type="button" data-name="Vivo V30" data-price="119999">Add to Cart</button></div>
+    <div class="product-card" data-name="Oppo Reno 11" data-category="Phones"><div class="phone-image"><img src="https://img.pchome.com.tw/cs/items/DYAV3UA900H5YAJ/000001_1707373409.jpg" alt="Oppo Reno 11 smartphone product photo" loading="lazy"></div><h3>Oppo Reno 11</h3><p class="rating">★★★★☆ (4.5)</p><p class="price">Rs. 109,999</p><button type="button" data-name="Oppo Reno 11" data-price="109999">Add to Cart</button></div>
+    <div class="product-card" data-name="Realme C67" data-category="Budget"><div class="phone-image"><img src="https://www.classic-phones.com/cdn/shop/files/image_c0d8092a-c7cd-43a0-bfca-8e3784ecf4dd.jpg?v=1707948605&width=416" alt="Realme C67 smartphone product photo" loading="lazy"></div><h3>Realme C67</h3><p class="rating">★★★★☆ (4.3)</p><p class="price">Rs. 44,999</p><button type="button" data-name="Realme C67" data-price="44999">Add to Cart</button></div>
+    <div class="product-card" data-name="Tecno Camon 30" data-category="Budget"><div class="phone-image"><img src="https://cdn2.cellphones.com.vn/x/media/catalog/product/t/e/tecno-camon-30-11_1.png" alt="Tecno Camon 30 smartphone product photo" loading="lazy"></div><h3>Tecno Camon 30</h3><p class="rating">★★★★☆ (4.4)</p><p class="price">Rs. 64,999</p><button type="button" data-name="Tecno Camon 30" data-price="64999">Add to Cart</button></div>
+  </div>
+  <p id="no-results">No products found</p>
+</section>
+<section class="cart-section" id="cart"><h2>🛒 Your Shopping Cart</h2><div id="cart-items">Your cart is empty.</div><p class="cart-total">Total: Rs. <span id="cart-total">0</span></p><button class="checkout" id="checkout">Proceed to Checkout</button></section>
+<section class="products-section" id="about"><h2 class="section-title">About MobileHub</h2><p style="text-align:center;line-height:1.8">MobileHub is a student web project designed to demonstrate an online mobile shopping store using HTML, CSS and JavaScript. Browse products, search for phones and add items to your cart.</p></section>
+<footer id="contact"><h3>MobileHub</h3><p>Your trusted destination for smartphones.</p><p>Email: support@mobilehub.example</p><p>© 2026 MobileHub. Student Project.</p></footer>
+<script src="script.js" defer></script>
+</body>
+</html>
